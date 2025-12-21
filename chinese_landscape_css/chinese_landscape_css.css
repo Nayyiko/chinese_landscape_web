@@ -1,0 +1,655 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'STKaiti', 'KaiTi', serif;
+    overflow: hidden;
+    /* 可替换的背景图片（相对于本 css 文件所在目录）
+       默认文件： ../src/images/background.jpg
+       如果想使用其它图片，请修改 --bg-image 的路径 */
+    --bg-image: url('chinabg.png');
+    background: linear-gradient(rgba(6,6,8,0.45), rgba(6,6,8,0.45)), var(--bg-image) center / cover no-repeat fixed;
+    cursor: grab;
+}
+
+body.dragging {
+    cursor: grabbing;
+}
+
+/* Canvas层 */
+#backgroundCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#pathCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2; /* 放在卡片后面 */
+    pointer-events: none;
+}
+
+/* 主容器 */
+.main-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 背景层 */
+.background-layer {
+    position: absolute;
+    width: 300%;
+    height: 300%;
+    top: -100%;
+    left: -100%;
+    z-index: 2;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 卡片容器 */
+.cards-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+}
+
+/* 卡片样式 */
+.card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.card.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.card.side {
+    opacity: 0.3;
+    filter: blur(2px);
+}
+
+/* 邮票卡片 - 明信片风格 */
+.card-stamp {
+    width: 520px;
+    height: 700px;
+    /* 更干净的渐变，去除杂纹 */
+    background: linear-gradient(180deg, #fbf8f2 0%, #f0ebe0 100%);
+    border-radius: 12px; /* 圆角边界 */
+    padding: 24px; /* 明信片内边距 */
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    position: relative;
+    transition: transform 0.28s ease;
+    overflow: hidden;
+    background-clip: padding-box;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-sizing: border-box;
+}
+
+/* 邮票锯齿边缘效果（CSS 近似实现） */
+/* 去除复杂的锯齿纹理，保留非常轻微的边缘质感 */
+.card-stamp::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+}
+.card-stamp::before {
+    /* 强化锯齿/邮票感：重复径向渐变形成齿状边缘 */
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    pointer-events: none;
+    z-index: 6;
+    border-radius: 18px; /* 与主元素圆角匹配 + 额外偏移 */
+    background-image:
+        radial-gradient(circle at 10px 10px, transparent 8px, rgba(240,235,225,1) 8px),
+        radial-gradient(circle at 10px 10px, transparent 8px, rgba(240,235,225,1) 8px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    background-repeat: repeat-x, repeat-y;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.03) inset;
+    mix-blend-mode: normal;
+}
+
+.card.active .card-stamp {
+    animation: cardFloat 6s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* 邮票内容分层：上图下文 */
+.stamp-content {
+    position: relative;
+    z-index: 1;
+    padding: 18px 22px; /* 向中间留出明信片边距 */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 邮票图片区域（上半部分，约 60%） */
+.stamp-image {
+    width: 100%;
+    height: 420px; /* 约 60% 的高度 */
+    background-size: cover;
+    background-position: center;
+    border-radius: 0;
+    margin: 0;
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+/* 邮票文本区域（下半部分，约 40%） */
+.stamp-content h2,
+.stamp-content .location,
+.stamp-content .coords,
+.stamp-content .description {
+    padding: 0 8px; /* 内缩文字，让内容更向中间 */
+}
+
+.stamp-content h2 {
+    font-size: 28px;
+    color: #2c1810;
+    margin: 15px 0 8px 0;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.location {
+    font-size: 18px;
+    color: #5d4037;
+    margin: 5px 0 3px 0;
+    font-weight: 600;
+    text-align: center; /* 居中显示地点 */
+    display: block;
+    width: 100%;
+}
+
+.coords {
+    font-size: 12px;
+    color: #8d6e63;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 8px;
+}
+
+.description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #4e342e;
+    padding: 0 15px;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 邮票边框 */
+.stamp-border {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    border: 3px dashed rgba(139, 90, 60, 0.3);
+    border-radius: 4px;
+    pointer-events: none;
+    display: block; /* 显示轻微虚线边框作为明信片边缘 */
+}
+
+/* 邮票形状的可点击链接（右上角） */
+.stamp-link {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 96px;
+    height: 96px;
+    z-index: 10;
+    display: block;
+    background: linear-gradient(135deg, #fff 0%, #f6f2ec 100%);
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    border: 2px solid rgba(0,0,0,0.06);
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    text-decoration: none;
+    pointer-events: auto;
+}
+
+/* 近似邮票锯齿边缘：使用多个径向渐变做虚拟齿状 */
+.stamp-link::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    background-image:
+        radial-gradient(circle at 8px 8px, transparent 6px, #f0ebe0 6px),
+        radial-gradient(circle at 8px 8px, transparent 6px, #f0ebe0 6px);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+    background-repeat: repeat;
+    border-radius: 8px;
+    pointer-events: none;
+    mix-blend-mode: normal;
+    z-index: 5;
+}
+
+.stamp-link::after {
+    content: '\2709'; /* ✉ 邮件符号作为符号指示 */
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    font-size: 18px;
+    color: rgba(60,40,30,0.6);
+    z-index: 12;
+    pointer-events: none;
+}
+
+.stamp-link:hover {
+    transform: translateY(-6px) rotate(-2deg) scale(1.03);
+    box-shadow: 0 18px 36px rgba(0,0,0,0.28);
+}
+
+/* 为触控设备降低阴影与位移 */
+@media (hover: none) {
+    .stamp-link:hover { transform: none; box-shadow: 0 10px 24px rgba(0,0,0,0.2); }
+}
+
+/* 响应式：小屏幕缩小邮票 */
+@media (max-width: 768px) {
+    .stamp-link { width: 72px; height: 72px; top: 12px; right: 12px; }
+    .stamp-link::after { font-size: 14px; bottom: 6px; right: 6px; }
+}
+
+/* 小屏优化：移除背景 fixed，允许纵向滚动 */
+@media (max-width: 900px) {
+    body {
+        background-attachment: scroll; /* 避免 fixed 导致的性能问题 */
+    }
+
+    .main-container {
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        padding: 20px 12px;
+        display: block;
+    }
+
+    .cards-container {
+        position: relative;
+        display: block;
+        max-width: 720px;
+        margin: 0 auto;
+        gap: 16px;
+    }
+
+    /* 卡片改为流式布局，方便上下滚动 */
+    .card { position: relative; width: 100%; margin-bottom: 18px; }
+
+    .card-stamp { width: 100%; height: auto; }
+    .stamp-image { height: 40vw; }
+}
+
+/* 角落云朵装饰 */
+.corner-cloud {
+    position: fixed;
+    /* 放大为桌面友好的像素尺寸（2x 原始） */
+    width: 720px;
+    height: 440px;
+    background-image: url('cloud.png'); /* 请把 PNG 放在该路径下，或修改为你自己的路径 */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 900; /* 在导航球之下或之上视设计而定，这里放在较高层 */
+    pointer-events: none; /* 不阻塞交互 */
+    opacity: 0.96;
+    transform-origin: center;
+    will-change: transform, opacity;
+}
+
+.corner-cloud.top-left { top: 12px; left: -100px; transform: translateZ(0) scale(1); }
+.corner-cloud.top-right { top: 12px; right: -100px; transform: translateZ(0) scale(1.05); }
+.corner-cloud.bottom-left { bottom: -100px; left: -100px; transform: translateZ(0) scale(0.95); }
+.corner-cloud.bottom-right { bottom: -100px; right: -100px; transform: translateZ(0) scale(1); }
+
+/* 让云朵更多靠近屏角并部分越界 */
+.corner-cloud.top-left { top: -100px; left: -100px; }
+
+/* 轻微浮动动画 */
+/* 更明显的浮动动画（整体） */
+@keyframes cloudFloat {
+    0% { transform: translateY(0) translateX(0) rotate(0); }
+    25% { transform: translateY(-18px) translateX(12px) rotate(-1deg); }
+    50% { transform: translateY(-30px) translateX(20px) rotate(-2deg); }
+    75% { transform: translateY(-18px) translateX(12px) rotate(-1deg); }
+    100% { transform: translateY(0) translateX(0) rotate(0); }
+}
+
+.corner-cloud { animation: cloudFloat 8s ease-in-out infinite; }
+
+/* 每个角的外扩散动画，使用 translate 将云朝外移动一段距离 */
+@keyframes cloudSpreadTL { /* top-left 向上左扩散 */
+    0% { transform: translate(0,0) rotate(0); }
+    50% { transform: translate(-120px, -80px) rotate(-2deg); }
+    100% { transform: translate(0,0) rotate(0); }
+}
+@keyframes cloudSpreadTR { /* top-right 向上右扩散 */
+    0% { transform: translate(0,0) rotate(0); }
+    50% { transform: translate(120px, -80px) rotate(2deg); }
+    100% { transform: translate(0,0) rotate(0); }
+}
+@keyframes cloudSpreadBL { /* bottom-left 向下左扩散 */
+    0% { transform: translate(0,0) rotate(0); }
+    50% { transform: translate(-100px, 100px) rotate(-1.5deg); }
+    100% { transform: translate(0,0) rotate(0); }
+}
+@keyframes cloudSpreadBR { /* bottom-right 向下右扩散 */
+    0% { transform: translate(0,0) rotate(0); }
+    50% { transform: translate(100px, 120px) rotate(1.5deg); }
+    100% { transform: translate(0,0) rotate(0); }
+}
+
+/* 叠加主浮动和扩散：使用两个动画 */
+.corner-cloud.top-left { animation: cloudFloat 8s ease-in-out infinite, cloudSpreadTL 14s ease-in-out infinite; }
+.corner-cloud.top-right { animation: cloudFloat 8s ease-in-out infinite, cloudSpreadTR 14s ease-in-out infinite; }
+.corner-cloud.bottom-left { animation: cloudFloat 8s ease-in-out infinite, cloudSpreadBL 14s ease-in-out infinite; }
+.corner-cloud.bottom-right { animation: cloudFloat 8s ease-in-out infinite, cloudSpreadBR 14s ease-in-out infinite; }
+
+/* 响应式调整：小屏时缩小云朵并减弱动画 */
+@media (max-width: 900px) {
+    /* 移动端也放大两倍（原先为 220x140）以满足放大两倍的要求 */
+    .corner-cloud { width: 500px; height: 300px; opacity: 0.85; }
+    .corner-cloud { animation-duration: 8s; transform-origin: center; }
+}
+
+/* 卡片链接覆盖 */
+.card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    position: relative; /* 使伪元素定位相对于链接 */
+}
+
+/* 点击提示徽章：明信片风格，暖色渐变 + 棕色文字，和全局配色一致 */
+.card-link::after {
+    content: '点击查看详情';
+    position: absolute;
+    top: 16px;
+    left: 16px; /* 放到左上，避免与经纬度冲突 */
+    background: linear-gradient(180deg, #fbf8f2 0%, #f0ebe0 100%);
+    color: #5d4037;
+    font-size: 13px;
+    font-family: 'STKaiti', 'KaiTi', serif;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(139,90,60,0.18);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.6);
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+    transition: all 240ms cubic-bezier(0.2,0.8,0.2,1);
+    pointer-events: none;
+    z-index: 20;
+    letter-spacing: 1px;
+}
+
+.card-link:hover::after,
+.card-link:focus::after {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.card-link { cursor: pointer; }
+.card-link:focus { outline: 2px solid rgba(130,178,152,0.6); outline-offset: 4px; }
+
+@media (max-width: 900px) {
+    .card-link::after { font-size: 12px; top: 12px; left: 12px; padding: 6px 8px; }
+}
+
+/* 将经纬度显示在卡片右上角 */
+.coords-corner {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    font-family: 'Courier New', monospace;
+    font-size: 18px;
+    color: rgba(80,50,40,0.9);
+    background: rgba(255,255,255,0.85);
+    padding: 6px 10px;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    z-index: 12;
+}
+
+@media (max-width: 900px) {
+    .coords-corner { font-size: 16px; top: 12px; right: 12px; padding: 5px 8px; }
+}
+
+@media (hover: none) {
+    .corner-cloud { animation: none; opacity: 0.9; }
+}
+
+.stamp-border::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    /* 去除横竖条纹，使用更干净的半透明边缘阴影 */
+    background: radial-gradient(circle at 10px 10px, rgba(139,90,60,0.06) 0px, rgba(139,90,60,0.00) 8px);
+    border-radius: 8px;
+}
+
+/* 浮动导航球 */
+.floating-nav {
+    position: fixed;
+    top: 40px;
+    right: 40px;
+    z-index: 1000;
+}
+
+.nav-orb {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    color: #fff;
+}
+
+.nav-orb:hover {
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+}
+
+.orb-icon {
+    width: 30px;
+    height: 30px;
+    animation: orbPulse 2s ease-in-out infinite;
+}
+
+@keyframes orbPulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+}
+
+.nav-menu {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-20px);
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.floating-nav:hover .nav-menu,
+.floating-nav.active .nav-menu {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.nav-btn:hover {
+    transform: translateX(-10px) scale(1.05);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.15));
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.3);
+}
+
+.btn-icon {
+    font-size: 24px;
+    animation: iconBounce 2s ease-in-out infinite;
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.btn-text {
+    font-family: 'STKaiti', 'KaiTi', serif;
+    letter-spacing: 2px;
+}
+
+/* 季节配色 */
+.nav-btn[data-season="spring"] {
+    border-color: rgba(130, 178, 152, 0.5);
+}
+.nav-btn[data-season="spring"]:hover {
+    border-color: rgba(130, 178, 152, 1);
+    box-shadow: 0 6px 30px rgba(130, 178, 152, 0.4);
+}
+
+.nav-btn[data-season="summer"] {
+    border-color: rgba(244, 162, 97, 0.5);
+}
+.nav-btn[data-season="summer"]:hover {
+    border-color: rgba(244, 162, 97, 1);
+    box-shadow: 0 6px 30px rgba(244, 162, 97, 0.4);
+}
+
+.nav-btn[data-season="autumn"] {
+    border-color: rgba(233, 77, 55, 0.5);
+}
+.nav-btn[data-season="autumn"]:hover {
+    border-color: rgba(233, 77, 55, 1);
+    box-shadow: 0 6px 30px rgba(233, 77, 55, 0.4);
+}
+
+.nav-btn[data-season="winter"] {
+    border-color: rgba(116, 184, 198, 0.5);
+}
+.nav-btn[data-season="winter"]:hover {
+    border-color: rgba(116, 184, 198, 1);
+    box-shadow: 0 6px 30px rgba(116, 184, 198, 0.4);
+}
+
+/* 粒子容器 */
+#particleContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .card-stamp {
+        width: 360px;
+        height: 540px;
+        padding: 0;
+    }
+    
+    .stamp-image {
+        height: 324px; /* 约 60% */
+    }
+    
+    .stamp-content h2 {
+        font-size: 22px;
+        margin: 12px 0 6px 0;
+    }
+    
+    .location {
+        font-size: 16px;
+        margin: 4px 0 2px 0;
+    }
+    
+    .coords {
+        font-size: 11px;
+        margin-bottom: 6px;
+    }
+    
+    .description {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+    
+    .floating-nav {
+        top: 20px;
+        right: 20px;
+    }
+    
+    .nav-orb {
+        width: 50px;
+        height: 50px;
+    }
+}
