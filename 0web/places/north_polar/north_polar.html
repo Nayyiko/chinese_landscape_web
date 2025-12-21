@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北極村·極光</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 墨点雪花效果容器 -->
+    <div class="ink-snow"></div>
+    
+    <!-- 头部卷轴导航 -->
+    <header class="scroll-header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1 class="seal-title">北極村</h1>
+            </div>
+            <div class="header-center">
+                <div class="aurora-line"></div>
+            </div>
+            <div class="header-right">
+                <h2 class="cursive-title">極光</h2>
+            </div>
+        </div>
+        <nav class="vertical-nav">
+            <a href="#home" class="nav-item">首頁</a>
+            <a href="#aurora" class="nav-item">極光</a>
+            <a href="#village" class="nav-item">村落</a>
+            <a href="#culture" class="nav-item">文化</a>
+        </nav>
+    </header>
+
+    <!-- 主视觉区 -->
+    <section class="hero-section" id="home">
+        <canvas id="auroraCanvas"></canvas>
+        <div class="village-silhouette">
+            <svg viewBox="0 0 1200 300" class="village-outline">
+                <path d="M 50 250 L 100 200 L 150 250 M 200 250 L 250 180 L 300 250 M 350 250 L 400 190 L 450 250 M 500 250 L 550 210 L 600 250 M 650 250 L 700 195 L 750 250 M 800 250 L 850 205 L 900 250" 
+                      stroke="rgba(255,255,255,0.3)" 
+                      stroke-width="2" 
+                      fill="none"/>
+                <!-- 雪檐细节 -->
+                <path d="M 95 200 Q 100 195 105 200 M 245 180 Q 250 175 255 180 M 395 190 Q 400 185 405 190 M 545 210 Q 550 205 555 210 M 695 195 Q 700 190 705 195 M 845 205 Q 850 200 855 205" 
+                      stroke="rgba(255,255,255,0.5)" 
+                      stroke-width="1.5" 
+                      fill="none"/>
+            </svg>
+        </div>
+        <div class="stars-container"></div>
+        <div class="hero-text">
+            <div class="seal-stamp"></div>
+            <p class="poem-text">千里冰封<br>萬里雪飄<br>極光舞動<br>墨韻流轉</p>
+        </div>
+    </section>
+
+    <!-- 内容区域 -->
+    <section class="content-section" id="aurora">
+        <div class="cloud-divider top"></div>
+        
+        <div class="content-wrapper">
+            <div class="vertical-text-area">
+                <h3 class="section-title">
+                    極光傳說
+                    <span class="red-seal">印</span>
+                </h3>
+                <div class="vertical-text">
+                    <p>極光者，天地之靈氣也。北極村地處神州極北，每逢寒冬，夜空如墨，青綠光華如綢帶飄舞，宛若仙人揮毫，於蒼穹潑灑丹青。</p>
+                    <p>古人云：「氣韻生動，天人合一。」此景正是造化之神奇，自然之瑰寶。光影流轉間，彷彿能聽見遠古的呼喚，感受到宇宙的脈動。</p>
+                    <p>村中老者相傳，極光乃是天神所繪之畫卷，凡能親眼目睹者，必得天地之祝福，心靈如雪般純淨，如墨般深邃。</p>
+                </div>
+            </div>
+
+            <!-- 扇面图片展示 -->
+            <div class="fan-gallery">
+                <div class="fan-frame">
+                    <div class="fan-image" style="background: linear-gradient(135deg, #1a3a52 0%, #2d5f4f 50%, #1a3a52 100%);">
+                        <div class="image-placeholder">極光墨韻</div>
+                    </div>
+                </div>
+                <div class="fan-frame">
+                    <div class="fan-image" style="background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);">
+                        <div class="image-placeholder">冰雪村落</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cloud-divider bottom"></div>
+    </section>
+
+    <!-- 交互元素展示区 -->
+    <section class="interactive-section" id="village">
+        <div class="content-wrapper">
+            <h3 class="section-title">
+                探索北極
+                <span class="red-seal">遊</span>
+            </h3>
+            
+            <div class="button-group">
+                <button class="jade-button">
+                    <span class="button-text">觀賞極光</span>
+                </button>
+                <button class="jade-button">
+                    <span class="button-text">村落風情</span>
+                </button>
+                <button class="jade-button">
+                    <span class="button-text">民俗文化</span>
+                </button>
+                <button class="jade-button">
+                    <span class="button-text">冬日奇景</span>
+                </button>
+            </div>
+
+            <!-- 屏风式内容展示 -->
+            <div class="screen-display">
+                <div class="screen-panel">
+                    <h4>最佳觀賞時節</h4>
+                    <p>冬至前後，夜長晝短，極光最為絢爛。建議於子夜時分，擇高處遠眺，方能盡覽天地奇觀。</p>
+                </div>
+                <div class="screen-panel">
+                    <h4>村落特色</h4>
+                    <p>木屋錯落，炊煙裊裊，雪覆屋檐，如詩如畫。村民淳樸，延續古老的生活方式，與自然和諧共生。</p>
+                </div>
+                <div class="screen-panel">
+                    <h4>文化傳承</h4>
+                    <p>薩滿文化深厚，圖騰祭祀，歌舞傳統，皆是千年流傳的文化瑰寶，值得細細品味。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="traditional-footer">
+        <div class="wadang-pattern"></div>
+        <div class="footer-content">
+            <p class="vertical-poem">千里冰封<br>萬里雪飄<br>極光如夢<br>墨韻悠長</p>
+            <p class="copyright">© 2025 武汉大学零杯参赛作品</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
