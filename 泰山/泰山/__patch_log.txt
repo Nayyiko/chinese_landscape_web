@@ -1,0 +1,9 @@
+Patch log created by assistant on 2025-11-13
+Actions:
+- Replaced shallow blue (#1E90FF) with deeper blue (#0D47A1) in multiple places.
+- Replaced rgba(30,144,255,...) with rgba(13,71,161,...).
+- Updated nav link labels and hrefs to new section IDs.
+- Renamed sections and adjusted content per user request (泰山日出、云海玉盘、晚霞夕照、黄河金带).
+- Reduced images in galleries per user request.
+
+If issues appear, revert edits from this log.

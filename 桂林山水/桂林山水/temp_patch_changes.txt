@@ -1,0 +1,10 @@
+Will replace shallow blue #1E90FF -> #0D47A1 and rgba(30, 144, 255,...) -> rgba(13, 71, 161,...)
+
+Targets in 泰山奇观.html:
+- .logo{ color:#1E90FF; ... }
+- feature-card::before background: linear-gradient(135deg, rgba(30, 144, 255, 0.16), rgba(0, 87, 167, 0.12));
+- card-content h3 color: #1E90FF
+- section-title color and gradient: #1E90FF
+- yunhai-item h3 color: #1E90FF
+- yunhai-item p gradient rgba(30, 144, 255, 0.9)
+- image-overlay h3 color: #1E90FF

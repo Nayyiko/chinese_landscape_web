@@ -1,0 +1,1077 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>桂林山水</title>
+<style>
+/* 通用初始化 */
+*{ margin:0; padding:0; box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{ height: 200vh; font-family: "宋体", "SimSun", serif; background:#111; color:#fff; }
+
+/* 背景滚动视差区 */
+.bg{
+background-image: url("image/000.jpg");
+background-size: cover;
+background-position: 50% 50%;
+height: 200vh;
+font-size: clamp(100px, 22vw, 1800px);
+font-weight: 900;
+text-align: center;
+position: relative;
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+overflow: hidden;
+padding-top: calc(clamp(100px, 34vh, 360px) + 60px);
+font-family: "宋体", "SimSun", serif;
+}
+.bg::before{
+content:"";
+background-image: inherit;
+background-size: cover;
+background-position: 50% 50%;
+position:absolute;
+top:0; left:0; right:0; bottom:0;
+z-index:-99;
+}
+.bg span{ white-space: nowrap; font-family: inherit; }
+
+/* 顶部文字 */
+h2{
+position: absolute;
+top: 20px;
+width: 100%;
+text-align: center;
+letter-spacing: 8px;
+color: #fff;
+}
+h1{
+position: absolute;
+top: 145vh;
+left: 50%;
+transform: translateX(-50%);
+width: 60%;
+color: #fff;
+letter-spacing: 10px;
+padding: 100px 0;
+text-align: center;
+background-color: rgba(0,0,0,0.5);
+}
+
+/* ---------- 新增：古风瀑布流布局与组件样式 ---------- */
+.site-header{ position: fixed; left:0; right:0; top:0; z-index: 1000;
+background: rgba(0,0,0,0.12); transition: background-color .25s ease, backdrop-filter .25s ease;
+backdrop-filter: blur(4px);
+}
+.site-header.scrolled{ background: rgba(15,12,9,0.6); }
+.site-header .container{ max-width:1200px; margin:0 auto; padding:15px 2rem;
+display:flex; align-items:center; justify-content:space-between;
+}
+.logo{ color:#fff; font-weight:700; font-size:1.4rem; font-family: "宋体", serif; margin-right:auto; }
+.main-nav{ display:flex; gap:1rem; }
+.main-nav a{ color:#fff; text-decoration:none; padding:12px 16px; border-radius:4px;
+transition: background .18s, transform .18s; }
+.main-nav a:hover{ background: rgba(255,255,255,0.06); transform: translateY(-2px); }
+.hamburger{ display:none; width:44px; height:36px; background:transparent; border:0; cursor:pointer;
+align-items:center; justify-content:center }
+.hamburger span{ display:block; height:3px; background:#fff; margin:5px 0; border-radius:2px;
+transition: transform .2s, opacity .2s }
+.hamburger.open span:nth-child(1){ transform: translateY(8px) rotate(45deg); }
+.hamburger.open span:nth-child(2){ opacity:0 }
+.hamburger.open span:nth-child(3){ transform: translateY(-8px) rotate(-45deg); }
+.main-nav.open{ position: absolute; top:56px; right:12px; background: rgba(0,0,0,0.7);
+padding:8px; border-radius:6px; flex-direction:column; }
+
+/* ===== 简介区域 ===== */
+.about-section {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("image/001.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 80px 0;
+}
+.about-intro {
+  max-width: 900px;
+  margin: 2rem auto 3rem;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #FFF;
+  line-height: 1.8;
+}
+/* 四个卡牌 */
+.features-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.feature-card {
+  position: relative;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  background-size: cover;
+  background-position: center;
+}
+.feature-card::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 110%;
+  top: 0;
+  left: 0;
+  /* 蓝绿色系的叠加 */
+  background: linear-gradient(135deg, rgba(13, 122, 128, 0.16), rgba(0, 120, 130, 0.12));
+  transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1);
+  z-index: 0;
+}
+.feature-card::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 200%;
+  top: 0;
+  left: 0;
+  background: linear-gradient(to bottom, 
+    rgba(0, 0, 0, 0) 0%, 
+    rgba(0, 0, 0, 0.3) 50%, 
+    rgba(0, 0, 0, 0.8) 100%);
+  transition: transform 1.4s cubic-bezier(0.19, 1, 0.22, 1);
+  z-index: 1;
+}
+.card-content {
+  width: 100%;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  z-index: 2;
+  transform: translateY(60%);
+  transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.card-content h3 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+  font-weight: bold;
+}
+.card-content p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1), 
+              transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.card-content button {
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: bold;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1), 
+              transform 0.7s cubic-bezier(0.19, 1, 0.22, 1),
+              background 0.3s ease;
+}
+.card-content button:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+.feature-card:hover {
+  align-items: center;
+}
+.feature-card:hover::before {
+  transform: translateY(-5%);
+}
+.feature-card:hover::after {
+  transform: translateY(-50%);
+}
+.feature-card:hover .card-content {
+  transform: translateY(0);
+}
+.feature-card:hover .card-content p,
+.feature-card:hover .card-content button {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.15s;
+}
+
+/* ===== 瀑布流布局 ===== */
+.gallery-section {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("image/001.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 80px 0;
+}
+.section-title {
+  font-family: "Ma Shan Zheng", cursive;
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  color: #0D7A80;
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(to right, transparent, #0D7A80, transparent);
+}
+.section-subtitle {
+  text-align: center;
+  color: #FFF;
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 2rem;
+}
+.masonry-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  background: white;
+  aspect-ratio: 4 / 3;
+  height: auto;
+}
+.masonry-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.masonry-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.5s ease;
+  object-fit: cover;
+}
+.masonry-item:hover img {
+  transform: scale(1.1);
+}
+.image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  color: white;
+  padding: 20px;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+.masonry-item:hover .image-overlay {
+  transform: translateY(0);
+}
+.image-overlay h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+.image-overlay p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ===== 怪石部分 ===== */
+.guaishi-section {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("image/001.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 80px 0;
+}
+.guaishi-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 2rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.guaishi-card {
+  width: 320px;
+  height: 215px;
+  position: relative;
+  cursor: pointer;
+}
+.guaishi-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  transition: 0.3s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  border-radius: 8px;
+}
+.guaishi-card .border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 316px;
+  height: 213px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  background-color: transparent;
+  transition: 0.3s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  border-radius: 8px;
+}
+.guaishi-card .border:nth-child(1) {
+  top: 8px;
+  left: 8px;
+}
+.guaishi-card .border:nth-child(2) {
+  top: 6px;
+  left: 6px;
+}
+.guaishi-card .border:nth-child(3) {
+  top: 4px;
+  left: 4px;
+}
+.guaishi-card .border:nth-child(4) {
+  top: 2px;
+  left: 2px;
+}
+.guaishi-card:hover img,
+.guaishi-card:hover .border {
+  box-shadow: 2px 4px 15px rgba(0, 0, 0, 0.3);
+}
+.guaishi-card:hover img {
+  transform: rotate(-1deg);
+}
+.guaishi-card:hover .border:nth-child(1) {
+  transform: rotate(18deg);
+}
+.guaishi-card:hover .border:nth-child(2) {
+  transform: rotate(1deg);
+}
+.guaishi-card:hover .border:nth-child(3) {
+  transform: rotate(-1deg);
+}
+.guaishi-card:hover .border:nth-child(4) {
+  transform: rotate(-5deg);
+}
+
+/* ===== 云海部分 ===== */
+.yunhai-section {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("image/001.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 80px 0;
+}
+
+/* ===== 气候卡牌部分 ===== */
+.climate-card-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.climate-card {
+  position: relative;
+  width: 600px;
+  height: 300px;
+  aspect-ratio: 2 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.climate-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.climate-card::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 110%;
+  top: 0;
+  left: 0;
+  background: linear-gradient(135deg, rgba(13, 122, 128, 0.16), rgba(0, 120, 130, 0.12));
+  transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1);
+  z-index: 0;
+}
+.climate-card::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 200%;
+  top: 0;
+  left: 0;
+  background: linear-gradient(to bottom, 
+    rgba(0, 0, 0, 0) 0%, 
+    rgba(0, 0, 0, 0.3) 50%, 
+    rgba(0, 0, 0, 0.8) 100%);
+  transition: transform 1.4s cubic-bezier(0.19, 1, 0.22, 1);
+  z-index: 1;
+}
+.climate-card-content {
+  width: 100%;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  z-index: 2;
+  transform: translateY(0);
+  transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.climate-card-content h3 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+  font-weight: bold;
+}
+.climate-card-content p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1), 
+              transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.climate-card:hover {
+  align-items: center;
+}
+.climate-card:hover::before {
+  transform: translateY(-5%);
+}
+.climate-card:hover::after {
+  transform: translateY(-50%);
+}
+.climate-card:hover .climate-card-content {
+  transform: translateY(0);
+}
+.climate-card:hover .climate-card-content p {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.15s;
+}
+.yunhai-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.yunhai-item {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.yunhai-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.yunhai-item p {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* 蓝绿色过渡 */
+  background: linear-gradient(135deg, rgba(13, 122, 128, 0.9), rgba(0, 120, 130, 0.9));
+  color: #fff;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  border-radius: 12px;
+  margin: 0;
+  transition: 0s;
+}
+.yunhai-item h3 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.5rem;
+  color: #fff;
+  font-weight: bold;
+  z-index: 10;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  margin: 0;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+.yunhai-item h3.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ===== 温泉部分 - 3D翻块 ===== */
+.wenquan-section {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("image/001.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 80px 0;
+}
+.flip-cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.flip-card {
+  width: 320px;
+  height: 260px;
+  position: relative;
+  transform-style: preserve-3d;
+  perspective: 3000px;
+  cursor: pointer;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  color: white;
+}
+.flip-card:nth-child(1) .flip-card-front {
+  --bg-image: url('image/041.jpg');
+}
+.flip-card:nth-child(2) .flip-card-front {
+  --bg-image: url('image/042.jpg');
+}
+.flip-card:nth-child(3) .flip-card-front {
+  --bg-image: url('image/043.jpg');
+}
+.flip-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+.flip-card-front span {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #8B4513 0%, #CD853F 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+  transform: rotateY(180deg);
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  color: white;
+  text-align: center;
+}
+.flip-card-back span {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.flip-card-back p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+/* ===== 联系区域 ===== */
+.contact-section {
+  background: linear-gradient(135deg, #f5f5dc 0%, #e8e8d8 100%);
+  padding: 80px 0;
+}
+.contact-content {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.contact-info {
+  margin-top: 2rem;
+  font-size: 1.1rem;
+  line-height: 2.5;
+  color: #8B4513;
+}
+
+/* Lightbox */
+.lightbox{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+background: rgba(15,12,9,0.75); opacity:0; pointer-events:none; transition: opacity .25s ease;
+z-index:9999 }
+.lightbox.open{ opacity:1; pointer-events:auto }
+.lightbox .lb-image{ max-width:90vw; max-height:80vh; border-radius:6px;
+box-shadow:0 12px 40px rgba(0,0,0,0.6); }
+.lightbox .lb-close{ position:absolute; top:20px; right:24px; background:transparent; color:#fff;
+border:0; font-size:28px; cursor:pointer }
+.lightbox .lb-caption{ position: absolute; bottom:30px; color:#fff;
+background: linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.35));
+padding:8px 14px; border-radius:6px }
+
+/* 响应式列数 */
+@media (max-width: 1024px) {
+  .masonry-grid { grid-template-columns: repeat(2, 1fr); }
+  .features-cards { grid-template-columns: repeat(2, 1fr); }
+  .guaishi-grid { grid-template-columns: repeat(2, 1fr); }
+  .yunhai-gallery { grid-template-columns: repeat(2, 1fr); }
+  .flip-cards-container { grid-template-columns: repeat(2, 1fr); }
+  .climate-card { width: 100%; max-width: 500px; }
+  .hero { height: 180vh; }
+}
+@media (max-width: 768px) {
+  .masonry-grid { grid-template-columns: 1fr; }
+  .features-cards { grid-template-columns: 1fr; }
+  .guaishi-grid { grid-template-columns: 1fr; }
+  .yunhai-gallery { grid-template-columns: 1fr; }
+  .flip-cards-container { grid-template-columns: 1fr; }
+  .climate-card { width: 100%; max-width: 500px; }
+  .hero { height: 160vh; }
+  .main-nav { display: none; }
+  .hamburger { display: flex; }
+}
+@media (max-width: 480px) {
+  h1 { top:120vh; width:85%; padding:60px 10px }
+  .masonry-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- 顶部导航与响应式汉堡 ---------- */
+@media (min-width:900px){
+.hamburger{ display:none; }
+}
+@media (max-width:900px){
+.main-nav{ display:none; }
+.hamburger{ display:flex; }
+}
+@media (max-width:900px){
+.main-nav.open{ display:flex; }
+}
+</style>
+</head>
+<body>
+<h2>↓滚轮滚一下呗↓</h2>
+
+<div class="bg" aria-label="背景区">
+<span>桂林山水</span>
+</div>
+
+<h1>桂林山水甲天下<br>欢迎来到中国桂林</h1>
+
+<!-- 顶部导航（固定） -->
+<header class="site-header" aria-label="顶部导航">
+<div class="container">
+<div class="logo">桂林山水</div>
+<nav class="main-nav" aria-label="主导航">
+<a href="#" class="nav-link">首页</a>
+<a href="#about" class="nav-link">简介</a>
+<a href="#sunrise" class="nav-link">地貌</a>
+<a href="#yunpan" class="nav-link">气候</a>
+<a href="#sunset" class="nav-link">知名景点</a>
+</nav>
+<button class="hamburger" aria-label="菜单" aria-expanded="false">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+
+<!-- 内容锚点与页面主体（英雄区保持不变） -->
+<main>
+
+<!-- 简介区域 -->
+<section id="about" class="about-section">
+  <div class="container">
+  <h2 class="section-title">关于桂林山水</h2>
+    <div class="about-intro">
+  <p>桂林山水是中国最负盛名的风景区之一，以其独特的喀斯特地貌、亚热带季风气候和众多知名景点而闻名于世。桂林山水融合自然奇观与人文情韵，是中华文化的重要象征。游览桂林山水的四大核心景观：喀斯特地貌、亚热带季风气候、世界级知名景点与深厚的文化底蕴。</p>
+    </div>
+    <!-- 三个卡牌 -->
+    <div class="features-cards">
+      <div class="feature-card" style="background-image: url('image/002.jpg');">
+        <div class="card-content">
+          <h3>喀斯特地貌</h3>
+          <p>桂林的山峰峭拔秀美，由喀斯特石灰岩地貌构成，形成了举世无双的自然景观。</p>
+          <button>查看更多</button>
+        </div>
+      </div>
+      <div class="feature-card" style="background-image: url('image/006.jpg');">
+        <div class="card-content">
+          <h3>亚热带季风气候</h3>
+          <p>四季分明的亚热带季风气候赋予桂林独特的自然环境，山水相映成趣。</p>
+          <button>查看更多</button>
+        </div>
+      </div>
+      <div class="feature-card" style="background-image: url('image/007.jpg');">
+        <div class="card-content">
+          <h3>知名景点</h3>
+          <p>漓江、阳朔、象山等世界级景点汇聚桂林，每处都承载着独特的地域特色。</p>
+          <button>查看更多</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 泰山日出部分 -->
+<section id="sunrise" class="gallery-section">
+  <div class="container">
+    <h2 class="section-title">喀斯特地貌</h2>
+    <p class="section-subtitle">点击图片可放大查看，按Esc键关闭</p>
+    <div class="masonry-grid">
+      <div class="masonry-item">
+        <img src="image/011.jpg" alt="喀斯特地貌1" class="gallery-image" data-title="喀斯特地貌1">
+        <div class="image-overlay">
+          <h3>峭壁千仞</h3>
+          <p>喀斯特地貌形成的陡峭石山，直插云霄，展现大自然的鬼斧神工。</p>
+        </div>
+      </div>
+      <div class="masonry-item">
+        <img src="image/012.jpg" alt="喀斯特地貌2" class="gallery-image" data-title="喀斯特地貌2">
+        <div class="image-overlay">
+          <h3>山水相连</h3>
+          <p>石灰岩山峰与江水相映，形成独特的山水画卷，美不胜收。</p>
+        </div>
+      </div>
+      <div class="masonry-item">
+        <img src="image/013.jpg" alt="喀斯特地貌3" class="gallery-image" data-title="喀斯特地貌3">
+        <div class="image-overlay">
+          <h3>奇峰异石</h3>
+          <p>各种形态的喀斯特山峰错落有致，呈现出千姿百态的壮丽风景。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 云海玉盘部分 -->
+<section id="yunpan" class="guaishi-section">
+  <div class="container">
+  <h2 class="section-title">亚热带季风气候</h2>
+    <div class="climate-card-container">
+      <div class="climate-card" style="background-image: url('image/021.jpg');">
+        <div class="climate-card-content">
+          <h3>四季分明</h3>
+          <p>春夏秋冬各具特色，温暖湿润的气候孕育了桂林独特的植被景观，四季风景各具风采。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 晚霞夕照部分 -->
+<section id="sunset" class="yunhai-section">
+  <div class="container">
+  <h2 class="section-title">知名景点</h2>
+    <ul class="yunhai-gallery">
+      <li class="yunhai-item">
+        <img src="image/031.jpg" alt="漓江">
+        <h3>漓江</h3>
+        <p>漓江风光举世无双，青山绿水相映成趣，是桂林最具代表性的景观。</p>
+      </li>
+      <li class="yunhai-item">
+        <img src="image/032.jpg" alt="阳朔">
+        <h3>阳朔</h3>
+        <p>阳朔群峰矗立，风景优美，是众多游客向往的旅游胜地。</p>
+      </li>
+      <li class="yunhai-item">
+        <img src="image/033.jpg" alt="象山">
+        <h3>象山</h3>
+        <p>象山形似大象，与漓江构成完美的景观组合，是桂林的标志性景点。</p>
+      </li>
+      <li class="yunhai-item">
+        <img src="image/034.jpg" alt="七星岩">
+        <h3>七星岩</h3>
+        <p>七个山峰排列成北斗星的形状，岩洞幽深神秘，具有独特的地质科学价值。</p>
+      </li>
+      <li class="yunhai-item">
+        <img src="image/035.jpg" alt="银子岩">
+        <h3>银子岩</h3>
+        <p>洞内钟乳石闪闪发光如银子般璀璨，是溶洞艺术的典范之作。</p>
+      </li>
+      <li class="yunhai-item">
+        <img src="image/036.jpg" alt="兴坪古镇">
+        <h3>兴坪古镇</h3>
+        <p>古镇依山傍水，保留了原汁原味的古镇风韵，是了解桂林文化的窗口。</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+
+<!-- 全屏查看 lightbox -->
+<div id="lightbox" class="lightbox" aria-hidden="true">
+  <div class="lb-inner" style="position:relative;">
+    <button class="lb-close" aria-label="关闭">✕</button>
+    <img class="lb-image" alt="放大图片" style="display:block;">
+    <div class="lb-caption" aria-live="polite"></div>
+  </div>
+</div>
+</main>
+
+<!-- 页面交互脚本：导航透明度、汉堡、平滑滚动、lightbox、视频控制、动画触发 -->
+<script>
+// DOM 就绪后开启交互
+document.addEventListener('DOMContentLoaded', function(){
+// 背景随滚动的视差效果
+const bg = document.querySelector('.bg');
+function updateBackground(){
+const y = window.scrollY || 0;
+if(bg && y !== 0){
+bg.style.backgroundPosition = "calc(50% + "+y+"px) calc(50% + "+y+"px)";
+}else if(bg){
+bg.style.backgroundPosition = "";
+}
+}
+window.addEventListener('scroll', updateBackground);
+updateBackground();
+
+// 汉堡菜单交互
+const hamburger = document.querySelector('.hamburger');
+const nav = document.querySelector('.main-nav');
+function toggleHamburger(){
+  const open = hamburger.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', open);
+  if(nav){
+    nav.classList.toggle('open', open);
+  }
+}
+if(hamburger) hamburger.addEventListener('click', toggleHamburger);
+
+// 滚动时 header 透明度变化
+const header = document.querySelector('.site-header');
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY;
+  if(header) header.classList.toggle('scrolled', y > 40);
+});
+
+// Lightbox（放大图片）
+const lightbox = document.getElementById('lightbox');
+const lbImage = lightbox.querySelector('.lb-image');
+const lbCaption = lightbox.querySelector('.lb-caption');
+const lbClose = lightbox.querySelector('.lb-close');
+
+document.addEventListener('click', function(e){
+  const img = e.target.closest('.gallery-image');
+  if(img){
+    openLightbox(img);
+  }
+});
+function openLightbox(img){
+  lbImage.src = img.src;
+  lbImage.alt = img.alt || '';
+  lbCaption.textContent = img.dataset.title || img.alt || '';
+  lightbox.setAttribute('aria-hidden','false');
+  lightbox.classList.add('open');
+  document.documentElement.style.overflow = 'hidden';
+}
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden','true');
+  lbImage.src = '';
+  lbImage.alt = '';
+  document.documentElement.style.overflow = '';
+}
+lbClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', (e)=>{ if(e.target===lightbox) closeLightbox(); });
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeLightbox(); });
+
+// 滚动进入的渐现动画
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) entry.target.classList.add('in-view');
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.masonry-item').forEach(el=>observer.observe(el));
+
+// 云海方向感知效果
+function getDirection(e, o) {
+  const w = o.offsetWidth;
+  const h = o.offsetHeight;
+  const top = o.offsetTop;
+  const left = o.offsetLeft;
+  const scrollTop = document.body.scrollTop || document.documentElement.scrollTop;
+  const scrollLeft = document.body.scrollLeft || document.documentElement.scrollLeft;
+  const offTop = top - scrollTop;
+  const offLeft = left - scrollLeft;
+  const ex = (e.pageX - scrollLeft) || e.clientX;
+  const ey = (e.pageY - scrollTop) || e.clientY;
+  const x = (ex - offLeft - w / 2) * (w > h ? (h / w) : 1);
+  const y = (ey - offTop - h / 2) * (h > w ? (w / h) : 1);
+  const angle = (Math.round((Math.atan2(y, x) * (180 / Math.PI) + 180) / 90) + 3) % 4;
+  const directName = ['上', '右', '下', '左'];
+  return directName[angle];
+}
+
+function handleYunhaiHover(direction, element, type) {
+  const w = element.offsetWidth;
+  const h = element.offsetHeight;
+  const p = element.querySelector('p');
+  const title = element.querySelector('h3');
+  
+  p.style.transition = '0s';
+  
+  if (type === 'in') {
+    title.classList.add('hide');
+    switch (direction) {
+      case '上':
+        p.style.left = '0';
+        p.style.top = '-' + h + 'px';
+        setTimeout(() => {
+          p.style.left = '0';
+          p.style.top = '0';
+          p.style.transition = '0.3s';
+        }, 50);
+        break;
+      case '右':
+        p.style.left = w + 'px';
+        p.style.top = '0';
+        setTimeout(() => {
+          p.style.left = '0';
+          p.style.top = '0';
+          p.style.transition = '0.3s';
+        }, 50);
+        break;
+      case '下':
+        p.style.left = '0';
+        p.style.top = h + 'px';
+        setTimeout(() => {
+          p.style.left = '0';
+          p.style.top = '0';
+          p.style.transition = '0.3s';
+        }, 50);
+        break;
+      case '左':
+        p.style.left = '-' + w + 'px';
+        p.style.top = '0';
+        setTimeout(() => {
+          p.style.left = '0';
+          p.style.top = '0';
+          p.style.transition = '0.3s';
+        }, 50);
+        break;
+    }
+  } else if (type === 'out') {
+    title.classList.remove('hide');
+    setTimeout(() => {
+      switch (direction) {
+        case '上':
+          p.style.left = '0';
+          p.style.top = '-' + h + 'px';
+          break;
+        case '右':
+          p.style.left = w + 'px';
+          p.style.top = '0';
+          break;
+        case '下':
+          p.style.left = '0';
+          p.style.top = h + 'px';
+          break;
+        case '左':
+          p.style.left = '-' + w + 'px';
+          p.style.top = '0';
+          break;
+      }
+      p.style.transition = '0.3s';
+      p.style.transitionDelay = '0.1s';
+    }, 50);
+  }
+}
+
+const yunhaiItems = document.querySelectorAll('.yunhai-item');
+yunhaiItems.forEach(item => {
+  item.addEventListener('mouseenter', function(e) {
+    const direction = getDirection(e, this);
+    handleYunhaiHover(direction, this, 'in');
+  });
+  
+  item.addEventListener('mouseleave', function(e) {
+    const direction = getDirection(e, this);
+    handleYunhaiHover(direction, this, 'out');
+  });
+});
+});
+</script>
+</body>
+</html>
