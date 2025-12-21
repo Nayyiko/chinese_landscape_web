@@ -1,0 +1,351 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    /* 支持平滑滚动的锚点跳转 */
+    scroll-behavior: smooth;
+}
+
+body {
+    padding-top: 64px;
+    /* 为固定导航留出空间，防止遮挡英雄区内容 */
+    background: #111;
+    color: #fff;
+    font-family: "PingFang SC", "Segoe UI", Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 顶部导航（固定） */
+.topnav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0);
+    /* 初始透明 */
+    transition: background-color .25s ease;
+    backdrop-filter: saturate(1.1);
+}
+
+.topnav .logo {
+    font-weight: 700;
+    font-size: 20px;
+    color: #fff;
+    letter-spacing: 2px;
+}
+
+.topnav .nav-links {
+    display: flex;
+    gap: 18px;
+    list-style: none;
+}
+
+.topnav .nav-links a {
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.topnav .nav-links a:hover {
+    background: rgba(255, 255, 255, .15);
+}
+
+.topnav .hamburger {
+    display: none;
+    border: none;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.topnav .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    margin: 4px 0;
+    border-radius: 2px;
+}
+
+/* 导航在手机端的弹出菜单 */
+@media (max-width: 900px) {
+    .topnav .nav-links {
+        display: none;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, .95);
+        padding: 12px;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .topnav .hamburger {
+        display: inline-flex;
+    }
+
+    .topnav .nav-links.open {
+        display: flex;
+    }
+}
+
+/* 英雄区（保持原结构，不改变其内部布局） */
+.hero-area {
+    /* 为了与导航配合，仍然让英雄区占据较大区域，实际内容通过内部结构实现视觉效果 */
+}
+
+.bg {
+    /* 背景图片 */
+    background-image: url("image/100l0z000000mjd5k0B98.jpg");
+    background-size: cover;
+    background-position: 50% 50%;
+    height: 200vh;
+    /* 文字叠在背景上，做“文本镂空”效果 */
+    font-size: clamp(100px, 22vw, 1800px);
+    font-weight: 900;
+    text-align: center;
+    position: relative;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    overflow: hidden;
+    padding-top: calc(clamp(100px, 34vh, 360px) + 60px);
+    font-family: "宋体", "SimSun", serif;
+}
+
+.bg::before {
+    content: "";
+    background-image: inherit;
+    background-size: cover;
+    background-position: 50% 50%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    z-index: -99;
+}
+
+.bg span {
+    white-space: nowrap;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: inherit;
+}
+
+h2 {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    text-align: center;
+    letter-spacing: 8px;
+    color: #fff;
+}
+
+h1 {
+    position: absolute;
+    top: 145vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    color: #fff;
+    letter-spacing: 10px;
+    padding: 100px 0;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* 简介区域简单占位样式 */
+.intro {
+    padding: 40px 20px;
+    background: #f5f5f5;
+    color: #333;
+}
+
+.intro .container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.intro h3 {
+    font-size: 1.6rem;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+/* 瀑布流图集区域 */
+.gallery-section {
+    padding: 40px 20px;
+    background: #111;
+    color: #fff;
+}
+
+.gallery-section h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.gallery {
+    /* 瀑布流核心：通过列布局模拟瀑布流效果 */
+    column-count: 3;
+    column-gap: 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.card {
+    display: inline-block;
+    width: 100%;
+    break-inside: avoid;
+    margin: 0 0 1rem;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .15);
+    transform: translateZ(0);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: transform .6s ease, opacity .6s ease;
+    position: relative;
+    cursor: zoom-in;
+}
+
+.card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.card figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: .5rem;
+    font-size: .9rem;
+    background: rgba(0, 0, 0, .5);
+    color: #fff;
+    transform: translateY(100%);
+    opacity: 0;
+    transition: all .2s ease;
+}
+
+.card:hover figcaption {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+@media (max-width: 1024px) {
+    .gallery {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery {
+        column-count: 1;
+    }
+}
+
+/* 全屏图片模态框 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    background: rgba(0, 0, 0, .9);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-content {
+    max-width: 90vw;
+    max-height: 90vh;
+}
+
+#modalImg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 28px;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* 结构性细节 */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* 兼容性提示：文本透明度与前缀裁剪的fallback */
+@supports (-webkit-background-clip: text) and (text-orientation: upright) {
+    /* 已有的前缀属性在大多数浏览器都能覆盖到 */
+}
+
+blockquote,
+q {
+    quotes: none;
+}
+
+/* 一些通用视觉微调 */
+body a {
+    text-decoration: none;
+    color: inherit;
+}
+
+body,
+html {
+    background: #111;
+    color: #fff;
+}
+
+/* 视口适配的基本字体大小防止极端缩放下卡顿 */
+html {
+    font-size: 16px;
+}
+
+@media (max-width: 720px) {
+    html {
+        font-size: 15px;
+    }
+}
