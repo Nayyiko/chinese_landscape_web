@@ -1,0 +1,145 @@
+/* 轮播图核心布局 */
+#focus-slider {
+	width:100%;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	padding:60px 0;
+}
+
+#focus-slider .slider {
+    padding-top: 300px;
+	position:relative;
+	width:1020px; /* 680 * 1.5 */
+	height:570px; /* 380 * 1.5 */
+	overflow:hidden;
+	border-radius:18px;
+	box-shadow:0 12px 32px rgba(0,0,0,.25);
+	background:#000;
+}
+
+/* 左右按钮 */
+#focus-slider .btn {
+	position:absolute;
+	top:50%;
+	transform:translateY(-50%);
+	width:52px;
+	height:52px;
+	background:rgba(0,0,0,.35);
+	backdrop-filter:blur(4px);
+	color:#fff;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	font-size:30px;
+	cursor:pointer;
+	z-index:10;
+	border-radius:50%;
+	transition:background .3s, transform .3s;
+}
+#focus-slider .btn:hover {
+	background:rgba(255,255,255,.3);
+	transform:translateY(-50%) scale(1.08);
+}
+#focus-slider .btn-left { left:12px; }
+#focus-slider .btn-right { right:12px; }
+
+/* 滑块 */
+#focus-slider .slide {
+	position:absolute;
+	inset:0;
+	background-size:cover;
+	background-position:center;
+	background-repeat:no-repeat;
+	opacity:0;
+	transform:scale(1);
+	transition:opacity .9s cubic-bezier(.22,.9,.27,1), transform 1.1s cubic-bezier(.22,.9,.27,1);
+}
+#focus-slider .slide.active {
+	opacity:1;
+	z-index:2;
+}
+#focus-slider .slide.scale {
+	transform:scale(1.3); /* 原模板放大比例 */
+}
+
+/* 切换高光，仅在波纹触发期间短暂高亮当前 slide */
+.slide-highlight {
+	box-shadow: inset 0 0 120px rgba(255,238,204,0.12);
+	transition: box-shadow .5s ease;
+}
+
+/* 背景图片（8张轮播） */
+#focus-slider .slide1 { background-image:url('../src/pic/1.jpg'); }
+#focus-slider .slide2 { background-image:url('../src/pic/2.jpg'); }
+#focus-slider .slide3 { background-image:url('../src/pic/main.png'); }
+#focus-slider .slide4 { background-image:url('../src/pic/1.jpg'); filter:brightness(.85); }
+#focus-slider .slide5 { background-image:url('../src/pic/2.jpg'); filter:contrast(1.1); }
+#focus-slider .slide6 { background-image:url('../src/pic/main.png'); filter:saturate(1.2); }
+#focus-slider .slide7 { background-image:url('../src/pic/1.jpg'); filter:hue-rotate(20deg); }
+#focus-slider .slide8 { background-image:url('../src/pic/2.jpg'); filter:sepia(.15); }
+
+/* 波纹圆圈 SVG 容器 */
+#focus-slider svg.svg1,
+#focus-slider svg.svg2 {
+	position:absolute;
+	top:0;
+	width:1020px; /* 1.5x 放大后 */
+	height:100%;
+	pointer-events:none;
+	left:0;
+	z-index:5;
+	overflow:visible;
+}
+#focus-slider svg.svg2 { left:auto; right:0; }
+
+/* 波浪圆圈（复刻原模板实现方式）*/
+#focus-slider circle {
+	fill:none;
+	stroke:#EEE6CB; /* 米黄色水波纹 */
+	stroke-width:0;
+	transition:0.3s; /* 原模板时长 */
+	transition-timing-function:linear;
+}
+
+/* 每个圆圈梯度延迟（原模板核心机制）*/
+#focus-slider .svg1 .circle1,
+#focus-slider .svg2 .circle1 { transition-delay:0.05s; }
+#focus-slider .svg1 .circle2,
+#focus-slider .svg2 .circle2 { transition-delay:0.1s; }
+#focus-slider .svg1 .circle3,
+#focus-slider .svg2 .circle3 { transition-delay:0.15s; }
+#focus-slider .svg1 .circle4,
+#focus-slider .svg2 .circle4 { transition-delay:0.2s; }
+#focus-slider .svg1 .circle5,
+#focus-slider .svg2 .circle5 { transition-delay:0.25s; }
+#focus-slider .svg1 .circle6,
+#focus-slider .svg2 .circle6 { transition-delay:0.3s; }
+#focus-slider .svg1 .circle7,
+#focus-slider .svg2 .circle7 { transition-delay:0.35s; }
+#focus-slider .svg1 .circle8,
+#focus-slider .svg2 .circle8 { transition-delay:0.4s; }
+#focus-slider .svg1 .circle9,
+#focus-slider .svg2 .circle9 { transition-delay:0.45s; }
+
+/* 设置波浪圆圈的厚度（原模板同款）*/
+#focus-slider .streak {
+	stroke-width:123px; /* 82 * 1.5 适配放大 */
+}
+
+/* 响应式 */
+@media (max-width:760px){
+	#focus-slider .slider { width:92%; height:260px; }
+	#focus-slider svg.svg1,#focus-slider svg.svg2 { width:100%; }
+	#focus-slider .btn { width:42px; height:42px; font-size:24px; }
+}
+
+/* 分页点样式 */
+.dots { position:absolute; left:50%; bottom:18px; transform:translateX(-50%); display:flex; gap:8px; z-index:12; }
+.dot { width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,0.4); border:0; padding:0; cursor:pointer; transition:transform .2s, background .25s; }
+.dot.active { background:#fff; transform:scale(1.25); box-shadow:0 4px 12px rgba(0,0,0,0.15); }
+
+/* 懒加载占位（渐进背景） */
+.slide[data-loading="true"]{ filter:blur(4px) grayscale(.2) brightness(.9); }
+.slide[data-loaded="true"]{ filter:none; }
+

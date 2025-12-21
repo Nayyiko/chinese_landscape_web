@@ -1,0 +1,141 @@
+/* 引入网络字体：Poppins */
+@import url("http://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800,900&display=swap");
+
+
+.container.cards{
+    position: relative;
+    z-index: 1;
+    /* 使用 Grid 布局，默认 4 列一行，响应式回退 */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    align-items: start;
+    justify-items: center;
+
+}
+@media (max-width: 1200px) {
+    .container.cards{
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+@media (max-width: 900px) {
+    .container.cards{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 576px) {
+    .container.cards{
+        grid-template-columns: 1fr;
+    }
+}
+.container.cards .card{
+    /* 相对定位 */
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    height: 400px;
+    background-color: #433D25;
+    margin: 0;
+    border-radius: 15px;
+    /* 阴影 */
+    box-shadow: 20px 20px 50px rgba(0,0,0,0.5);
+    /* 溢出隐藏 */
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.5);
+    border-left: 1px solid rgba(255,255,255,0.5);
+    /* 背景模糊 */
+    backdrop-filter: blur(5px);
+}
+
+/* 响应式：大屏 -> 4 列；中等屏 -> 3 列；平板 -> 2 列；手机 -> 1 列 */
+.container.cards .card .content{
+    padding: 20px;
+    text-align: center;
+    /* 默认下移+隐藏 */
+    transform: translateY(100px);
+    opacity: 0;
+    transition: 0.5s;
+    position: relative;
+    z-index: 2; /* 放在装饰 SVG 之上 */
+}
+.container.cards .card:hover .content{
+    /* 鼠标移入，上移+显示 */
+    transform: translateY(0);
+    opacity: 1;
+}
+.container.cards .card .content h2{
+    position: absolute;
+    top: -80px;
+    right: 25px;
+    font-size: 128px;
+    color:#E1D6C7;
+}
+
+.container.cards .card .content p{
+    font-size: 16px;
+    color:#E1D6C7;
+    font-weight: 300;
+    margin: 10px 0 15px 0;
+}
+.container.cards .card .content a{
+    position: relative;
+    display: inline-block;
+    padding: 8px 20px;
+    margin-top: 15px;
+    background-color: #fff;
+    color: #000;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: 500;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* 新增：按钮图标（祥云）样式 */
+.container.cards .card .content .btn-readmore{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 6px;
+    margin-top: 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    color: var(--paper);
+    transition: transform 0.18s ease, background 0.18s ease;
+    text-decoration: none;
+}
+.container.cards .card .content .btn-readmore:hover{
+    transform: translateY(-4px);
+    background: rgba(255,255,255,0.12);
+}
+.container.cards .card .content .btn-readmore .icon-xiangyun{
+    width: 28px;
+    height: 28px;
+    display: block;
+}
+
+/* 卡片装饰 SVG：未 hover 时显示，hover 时淡出 */
+.container.cards .card .card-deco{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 1;
+    color: rgba(255,255,255,0.06); /* 低不透明度祥云 */
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.container.cards .card .card-deco .deco-xiangyun{
+    width: 160px;
+    height: auto;
+    display: block;
+}
+.container.cards .card:hover .card-deco{
+    opacity: 0;
+    transform: scale(0.98);
+}

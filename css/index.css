@@ -1,0 +1,964 @@
+/* 引入网络字体 */
+@import url("http://fonts.googleapis.com/css?family=Noto+Serif+SC:200,300,400,500,600,700&display=swap");
+
+/* 主题色变量 */
+:root{
+    --deep-ink: #1a1a1a; /* 主色：深墨色 */
+    --paper: #f5f0e6;    /* 宣纸白 */
+    --indigo: #2c3e50;   /* 靛青（辅助） */
+    --cinnabar: #c23b22; /* 朱红（强调） */
+    --gold: #d4af37;     /* 金色（点缀） */
+
+    --s: #f39c12;
+    --e: #3498db;
+    --m: #1abc9c;
+
+}
+
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Noto Serif SC", "Microsoft YaHei", serif;
+    /* 不在通用选择器设置背景图，改为在 body 上设置页面背景以便更好控制 */
+}
+
+body {
+    min-height: 300vh;
+    background-color: var(--paper);
+    /* 页面背景图（响应式） - 使用工作区内图片作为整体背景 */
+    background-image: url("../src/pic/bg.jpg");
+    background-size: cover; /* 覆盖并保持纵横比 */
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* 在大屏上固定背景以获得景深效果 */
+    color: var(--deep-ink);
+    line-height: 1.6;
+}
+
+/* 移动端：避免 fixed 带来的性能与滚动问题 */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+        background-position: center top;
+        background-size: cover;
+    }
+}
+
+/* 导航栏样式 */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 100px;
+    z-index: 100;
+    transition: 0.6s;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    color: var(--paper);
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.6s;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+header .logo .logo-svg {
+    width: 50px;
+    height: 50px;
+    color: var(--paper);
+    display: block;
+}
+
+header ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header ul li {
+    list-style: none;
+}
+
+header ul li a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: var(--paper);
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: 0.6s;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+header ul li a:hover {
+    color: var(--gold);
+}
+
+/* 滚动后导航栏样式 */
+header.sticky {
+    padding: 20px 100px;
+    background-color: #433D25;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+header.sticky .logo,
+header.sticky ul li a {
+    color: var(--paper);
+    text-shadow: none;
+}
+
+header.sticky ul li a:hover {
+    color: var(--deep-ink);
+}
+
+/* 主横幅样式 */
+.banner1 {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* 视频背景容器 */
+.banner1 .video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* 向下滚动指示箭头 */
+.scroll-down {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 120px;
+    height: 80px;
+}
+
+.scroll-arrow {
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 20px solid var(--gold);
+    animation: scrollPulse 1.5s infinite ease-in-out;
+    display: block;
+    line-height: 0;
+    font-size: 0;
+    overflow: hidden;
+}
+
+.sun{
+    /* 移除绝对定位，使其在flex容器中正常显示 */
+    position: relative;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    /* 通过var函数调用自定义属性--s，设置太阳的颜色 */
+    background-color: var(--s);
+    /* 通过设置阴影，实现发光的效果 */
+    box-shadow: 0 0 10px var(--s),
+    0 0 20px var(--s),
+    0 0 30px var(--s),
+    0 0 40px var(--s);
+    /* 执行动画：动画名 时长 线性的 无限次播放 */
+    animation: rotate 36.5s linear infinite;
+}
+/* 太阳外圈（地球轨道） */
+.sun::after{
+    content: "";
+    width: 330px;
+    height: 330px;
+    /* 绝对定位 居中 */
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    border: 1px solid #8a5d5d;
+    border-radius: 50%;
+    z-index: -1;
+}
+/* 地球 */
+.earth{
+    position: absolute;
+    left: 200px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--e);
+    box-shadow: 0 0 10px var(--e),
+    0 0 20px var(--e),
+    0 0 30px var(--e),
+    0 0 40px var(--e);
+    /* 执行动画：动画名 时长 线性的 无限次播放 */
+    animation: rotate 3s linear infinite;
+}
+/* 地球外圈（月球轨道） */
+.earth::after{
+    content: "";
+    width: 84px;
+    height: 84px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    border: 1px solid gray;
+    border-radius: 50%;
+}
+/* 月球 */
+.moon{
+    position: absolute;
+    left: 50px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: var(--m);
+    box-shadow: 0 0 5px var(--m),
+    0 0 10px var(--m),
+    0 0 20px var(--m);
+}
+
+/* 定义动画 */
+@keyframes rotate {
+    to{
+        transform: rotateZ(360deg);
+    }
+}
+
+
+@keyframes scrollPulse {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    40% {
+        transform: translateY(10px);
+        opacity: 0.8;
+    }
+    60% {
+        transform: translateY(5px);
+        opacity: 0.9;
+    }
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .scroll-down {
+        bottom: 25px;
+        width: 100px;
+        height: 70px;
+    }
+    
+    .scroll-text {
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+    
+    .scroll-arrow {
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
+        border-top: 14px solid var(--gold);
+    }
+}
+
+.banner1::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26,26,26,0.45);
+}
+
+.banner-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: var(--paper);
+}
+
+.banner-content h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+}
+
+.banner-content h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+}
+
+.banner-content p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+/* 探索按钮样式 */
+.btn-explore {
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: rgba(255, 215, 0, 0.5); /* 金色半透明 */
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 700; /* 加粗文字 */
+    border-radius: 6px; /* 稍微增大圆角 */
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    transform: translateY(2px); /* 稍微下移 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), /* 增强立体感的阴影 */
+                inset 0 1px 0 rgba(255, 255, 255, 0.2), /* 顶部高光 */
+                inset 0 -2px 0 rgba(0, 0, 0, 0.1); /* 底部阴影 */
+    border: 1px solid rgba(255, 215, 0, 0.3); /* 轻微边框 */
+}
+
+.btn-explore:hover {
+    background-color: var(--cinnabar);
+
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* 第二个横幅 */
+.banner2 {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: url("../images/space1.jpg") no-repeat;
+    background-size: cover;
+    background-position: center center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.banner2::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+}
+
+/* 内容区域通用样式 */
+.content-section {
+    padding: 100px 0;
+    background-color: var(--paper);
+}
+
+/* 为 #nature 区域增加上边距，拉开与上方视差/轮播的距离 */
+#nature {
+    padding-top: 400px; /* 桌面增加 140px */
+    padding-bottom: 400px;
+}
+
+@media (max-width: 768px) {
+    #nature { padding-top: 80px; }
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Timeline specific styles (moved from inline in index.html to avoid editor/parser false-positives) */
+.timeline-title {
+    text-align: center;
+    font-size: 2.8em;
+    color: var(--paper);
+    margin-bottom: 20px;
+    font-family: 'Noto Serif SC', serif;
+    letter-spacing: 0.1em;
+}
+
+.timeline-intro {
+    text-align: center;
+    font-size: 1.3em;
+    color: var(--paper);
+    margin-bottom: 80px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    font-family: 'Noto Serif SC', serif;
+    line-height: 1.8;
+}
+
+/* Mountain timeline layout */
+.mountain-timeline{
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.timeline-axis{
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--gold) 0%, var(--cinnabar) 50%, var(--gold) 100%);
+    transform: translateX(-50%);
+    border-radius: 2px;
+    box-shadow: 0 0 20px rgba(212,175,55,0.3);
+}
+
+.timeline-period{
+    display: flex;
+    align-items: center;
+    margin-bottom: 120px;
+    position: relative;
+}
+
+.timeline-dot{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    box-shadow: 0 0 15px rgba(0,0,0,0.15);
+}
+
+.timeline-left,
+.timeline-right{
+    width: 45%;
+}
+
+.timeline-left{ text-align: right; padding-right: 60px; }
+.timeline-right{ margin-left: 10%; }
+
+.timeline-card{
+    background: rgba(245,240,230,0.95);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+}
+
+.timeline-circle{
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Modifiers for colors and borders used in timeline */
+.dot-gold{ background: var(--gold); border: 4px solid var(--deep-ink); box-shadow: 0 0 15px rgba(212,175,55,0.5); }
+.dot-cinnabar{ background: var(--cinnabar); border: 4px solid var(--deep-ink); box-shadow: 0 0 15px rgba(194,59,34,0.5); }
+.dot-indigo{ background: var(--indigo); border: 4px solid var(--deep-ink); box-shadow: 0 0 15px rgba(44,62,80,0.5); }
+
+.timeline-card--gold{ border: 2px solid var(--gold); }
+.timeline-card--cinnabar{ border: 2px solid var(--cinnabar); }
+.timeline-card--indigo{ border: 2px solid var(--indigo); }
+
+.timeline-circle--gold{ background: url('../src/pic/cloud.png') center/cover; border: 4px solid var(--gold); box-shadow: 0 15px 40px rgba(0,0,0,0.3); filter: sepia(0.3) brightness(1.1); }
+.timeline-circle--cinnabar{ background: url('../src/pic/cloud.png') center/cover; border: 4px solid var(--cinnabar); box-shadow: 0 15px 40px rgba(0,0,0,0.3); filter: sepia(0.1) brightness(1.3) contrast(1.2); }
+.timeline-circle--indigo{ background: url('../src/pic/cloud.png') center/cover; border: 4px solid var(--indigo); box-shadow: 0 15px 40px rgba(0,0,0,0.3); filter: sepia(0.3) brightness(1.1) hue-rotate(30deg); }
+
+/* Timeline text elements */
+.timeline-card__meta{ color: var(--cinnabar); font-size: 1.1em; font-weight: bold; margin-bottom: 8px; font-family: 'Noto Serif SC', serif; }
+.timeline-card__title{ color: var(--deep-ink); font-size: 2em; margin-bottom: 15px; font-family: 'Noto Serif SC', serif; letter-spacing: 0.05em; }
+.timeline-card__desc{ color: var(--indigo); line-height: 1.6; margin-bottom: 15px; }
+.timeline-card__quote{ color: var(--gold); font-style: italic; font-size: 0.9em; }
+
+.timeline-circle-overlay{ position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(45deg, transparent 30%, rgba(212,175,55,0.2) 100%); }
+
+.timeline-section{
+    padding: 100px 0;
+    background: linear-gradient(135deg, rgba(26,26,26,0.95) 0%, rgba(245,240,230,0.1) 100%);
+    position: relative;
+}
+
+.timeline-bg{
+    position: absolute; top:0; left:0; right:0; bottom:0;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="%23d4af37" opacity="0.1"/></svg>');
+    background-size: 50px 50px;
+    pointer-events: none;
+}
+
+/* Namespaced clock styles copied/adapted from 132.css */
+.clock-body *{ box-sizing: border-box; }
+.clock-wrap{
+    text-align: center;
+    overflow: hidden;
+    /* modest block height to contain one visible digit row */
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.clock-column,
+.clock-colon{
+    display: inline-block;
+    font-size: 56px; /* keep in sync with JS `size` */
+    line-height: 56px;
+    height: 56px;
+    overflow: hidden; /* hide overflowing digits when translated */
+    vertical-align: middle;
+    font-family: 'Jura', 'Noto Serif SC', serif;
+    letter-spacing: 6px;
+    color: #e0e6eb;
+}
+.clock-column{ transition: transform 0.3s; display: inline-block; width: 40px; }
+.clock-colon{ width: 12px; margin: 0 6px; transform: translateY(0); transition: transform 0.3s; }
+.clock-colon::after{ content: ':'; }
+.clock-num{ opacity: 0.25; transition: opacity 0.5s; display: block; height: 56px; line-height: 56px; }
+.clock-num.visible{ opacity: 1; text-shadow: 1px 1px 0 #2c6299; }
+.clock-num.near{ opacity: 0.35; }
+.clock-num.far{ opacity: 0.15; }
+.clock-num.distant{ opacity: 0.1; }
+
+/* smaller screens */
+@media (max-width:768px){
+    .clock-column, .clock-colon{ font-size: 36px; line-height: 36px; letter-spacing: 4px; }
+    .clock-colon{ transform: translateY(calc(25vh - 24px)); }
+}
+
+/* 在 guide 区域的 container 底部增加空白，确保轮播图后方留出足够空间 */
+#guide .container {
+    padding-top: 400px;
+    padding-bottom: 400px; /* 桌面：增加 160px 空白 */
+}
+
+@media (max-width: 768px) {
+    #guide .container { padding-bottom: 90px; }
+}
+
+.section-intro {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 60px;
+    color: var(--indigo);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.content-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--deep-ink);
+    position: relative;
+}
+
+/* 在自然风光区增加标题与卡片区的间距 */
+#nature > h2{
+    margin-bottom: 100px; /* 可根据需要调整 */
+}
+
+.content-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: var(--gold);
+}
+
+/* 图库样式 */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-10px);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-caption {
+    padding: 20px;
+    background-color: var(--paper);
+}
+
+.gallery-caption h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: var(--deep-ink);
+}
+
+.gallery-caption p {
+    color: var(--indigo);
+    line-height: 1.6;
+}
+
+/* 文化网格样式 */
+.culture-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.culture-item {
+    padding: 30px;
+    background-color: var(--paper);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+/* Make slides clickable and show pointer */
+.slider .slide {
+     cursor: pointer;
+}
+
+.culture-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.culture-item h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--deep-ink);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.culture-item h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background-color: var(--gold);
+}
+
+.culture-item p {
+    color: var(--indigo);
+    line-height: 1.6;
+}
+
+/* 时间线样式 */
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background-color: var(--gold);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+}
+
+.timeline-content {
+    padding: 20px;
+    background-color: var(--paper);
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.timeline-content h3 {
+    margin-bottom: 10px;
+    color: var(--deep-ink);
+    font-size: 1.3rem;
+}
+.timeline-content p {
+    color: var(--indigo);
+    line-height: 1.6;
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+}
+
+.timeline-item:nth-child(odd)::after {
+    right: -10px;
+}
+
+.timeline-item:nth-child(even)::after {
+    left: -10px;
+}
+
+.about-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    line-height: 1.8;
+}
+
+.about-content p {
+    margin-bottom: 20px;
+    color: var(--indigo);
+}
+
+/* 页脚样式 */
+footer {
+    background-color: var(--deep-ink);
+    color: var(--paper);
+    padding: 40px 0;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+    font-size: 1rem;
+    opacity: 0.95;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    header {
+        padding: 20px 50px;
+    }
+    
+    header.sticky {
+        padding: 15px 50px;
+    }
+    
+    .banner-content h1 {
+        font-size: 3rem;
+    }
+    
+    .banner-content h2 {
+        font-size: 2.5rem;
+    }
+    
+    .banner-content p {
+        font-size: 1.2rem;
+    }
+    
+    .content-section {
+        padding: 80px 0;
+    }
+    
+    .timeline::after {
+        left: 31px;
+    }
+    
+    .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+    }
+    
+    .timeline-item:nth-child(even) {
+        left: 0%;
+    }
+    
+    .timeline-item::after {
+        left: 21px;
+    }
+    
+    .gallery, .culture-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    header {
+        padding: 15px 30px;
+        flex-direction: column;
+    }
+    
+    header ul {
+        margin-top: 15px;
+    }
+    
+    header ul li a {
+        margin: 0 10px;
+    }
+    
+    .banner-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .banner-content h2 {
+        font-size: 2rem;
+    }
+    
+    .content-section h2 {
+        font-size: 2rem;
+    }
+}
+
+
+
+        /* 视差滚动相关样式 */
+        .parallax-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100; /* 大幅提高z-index，确保视差元素显示在最前面 */
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease-out;
+            pointer-events: none; /* 确保不干扰页面交互 */
+        }
+        
+        .parallax-item {
+            position: absolute;
+            transition: transform 0.1s ease-out;
+        }
+        
+        /* 元素初始位置 - 优化为围绕nature部分中心的布局 */
+        .sun-container {
+            top: 20%;
+            right: 15%;
+        }
+        
+        .earth-container {
+            top: 40%;
+            left: 10%;
+        }
+        
+        .moon-container {
+            bottom: 30%;
+            right: 25%;
+        }
+        
+        .stars-container {
+            top: 5%;
+            left: 5%;
+        }
+        
+        .clouds-container {
+            top: 10%;
+            left: 5%;
+        }
+        
+        .tree-container {
+            bottom: 10%;
+            left: 15%;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .parallax-element {
+                max-width: 50%;
+            }
+        }
+        
+        /* SVG元素样式 */
+        .parallax-element {
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 100; /* 大幅提高元素本身的z-index */
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+            opacity: 1; /* 确保元素完全不透明 */
+        }
+        
+        /* 确保每个容器有明确的尺寸和最高的z-index */
+       
+        
+        .stars-container {
+            width: 300px;
+            height: 300px;
+            z-index: 101;
+        }
+        
+        .clouds-container {
+            width: 400px;
+            height: 150px;
+            z-index: 102;
+        }
+       
+        
+        /* 轻微上下浮动动画 */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* 每个元素不同的浮动延迟和持续时间 */
+        
+        .stars-element {
+            animation-delay: 1.5s;
+            animation-duration: 7s;
+        }
+        
+        .clouds-element {
+            animation-delay: 0.8s;
+            animation-duration: 8s;
+        }
+        
+        /* 响应式：过渡图片拉长，与导航栏同宽 */
+        .scroll-down-indicator{
+            display:block;
+            width:100%; /* 与导航栏同宽，拉满容器 */
+            max-width:none; /* 取消最大宽度限制以保证拉满 */
+            height:auto;
+            max-height:30vh; /* 高度不超过视口的 30% */
+            object-fit:cover; /* 在横向拉满时保持视觉填充 */
+            margin:0 auto; /* 紧贴布局，不额外留白 */
+        }
+        @media (max-width:640px){
+            .scroll-down-indicator{ width:100%; max-height:20vh; object-fit:contain; }
+        }
+        
+
