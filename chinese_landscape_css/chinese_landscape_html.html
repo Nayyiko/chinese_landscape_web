@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>方寸屐间,万里河山</title>
+    <link rel="stylesheet" href="chinese_landscape_css.css">
+</head>
+<body>
+    <!-- 浮动导航球 -->
+    <div class="floating-nav" id="floatingNav">
+        <div class="nav-orb">
+            <svg viewBox="0 0 100 100" class="orb-icon">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="50" cy="50" r="8" fill="currentColor"/>
+            </svg>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-btn" id="btn-spring-card" data-season="spring">
+                <span class="btn-icon">🌸</span>
+             
+            </button>
+            <button class="nav-btn" id="btn-summer-card" data-season="summer">
+                <span class="btn-icon">☀️</span>
+             
+            </button>
+            <button class="nav-btn" id="btn-autumn-card" data-season="autumn">
+                <span class="btn-icon">🍂</span>
+       
+            </button>
+            <button class="nav-btn" id="btn-winter-card" data-season="winter">
+                <span class="btn-icon">❄️</span>
+              
+            </button>
+        </div>
+    </div>
+
+    <!-- Canvas用于路线图和背景 -->
+    <canvas id="pathCanvas"></canvas>
+    <canvas id="backgroundCanvas"></canvas>
+
+    <!-- 角落云朵装饰（使用 PNG 透明图） -->
+    <div class="corner-cloud top-left" aria-hidden="true"></div>
+    <div class="corner-cloud top-right" aria-hidden="true"></div>
+    <div class="corner-cloud bottom-left" aria-hidden="true"></div>
+    <div class="corner-cloud bottom-right" aria-hidden="true"></div>
+
+—    <!-- 主容器 -->
+    <div class="main-container" id="mainContainer">
+        <!-- 背景层 -->
+        <div class="background-layer" id="backgroundLayer"></div>
+
+        <!-- 卡片容器 -->
+        <div class="cards-container" id="cardsContainer">
+            <!-- 春·东方 - 黄山 -->
+            <div class="card" data-index="0" data-season="spring" data-location="east">
+                <a class="card-link" href="../黄山/黄山/黄山奇景.html" title="查看 黄山 详情" aria-label="查看 黄山 详情">
+                <div class="card-stamp">
+                    <div class="stamp-border"></div>
+                    <div class="stamp-content">
+                        <h2>黄山奇松</h2>
+                        <div class="stamp-image" style="background-image: url('../src/images/黄山奇松.png')"></div>
+                        <p class="location">安徽·黄山</p>
+                        <span class="coords coords-corner">30.1°N, 118.2°E</span>
+                        <p class="description">迎客松傲立云端，晨光穿透云海，金色霞光洒满千峰。</p>
+                    </div>
+                </div>
+                </a>
+            </div>
+
+            <!-- 春·东方 - 泰山 -->
+            <div class="card" data-index="1" data-season="spring" data-location="east">
+                <a class="card-link" href="../泰山/泰山/泰山奇观.html" title="查看 泰山 详情" aria-label="查看 泰山 详情">
+                <div class="card-stamp">
+                    <div class="stamp-border"></div>
+                    <div class="stamp-content">
+                        <h2>泰山日出</h2>
+                        <div class="stamp-image" style="background-image: url('../src/images/泰山日出.png')"></div>
+                        <p class="location">山东·泰安</p>
+                        <span class="coords coords-corner">36.3°N, 117.1°E</span>
+                        <p class="description">五岳独尊，旭日东升，云海翻腾如梦如幻。</p>
+                    </div>
+                </div>
+                </a>
+            </div>
+
+            <!-- 夏·南方 - 桂林 -->
+            <div class="card" data-index="2" data-season="summer" data-location="south">
+                <a class="card-link" href="../桂林山水/桂林山水/桂林山水.html" title="查看 桂林 详情" aria-label="查看 桂林 详情">
+                <div class="card-stamp">
+                    <div class="stamp-border"></div>
+                    <div class="stamp-content">
+                        <h2>桂林山水</h2>
+                        <div class="stamp-image" style="background-image: url('../src/images/桂林山水.png')"></div>
+                        <p class="location">广西·桂林</p>
+                        <span class="coords coords-corner">25.3°N, 110.3°E</span>
+                        <p class="description">山青水秀，碧波荡漾，人在画中游。</p>
+                    </div>
+                </div>
+                </a>
+            </div>
+
+            <!-- 夏·南方 - 西双版纳 -->
+            <div class="card" data-index="3" data-season="summer" data-location="south">
+                <a class="card-link" href="../西双版纳/西双版纳/西双版纳.html" title="查看 西双版纳 详情" aria-label="查看 西双版纳 详情">
+                <div class="card-stamp">
+                    <div class="stamp-border"></div>
+                    <div class="stamp-content">
+                        <h2>西双版纳</h2>
+                        <div class="stamp-image" style="background-image: url('../src/images/西双版纳.png')"></div>
+                        <p class="location">云南·西双版纳</p>
+                        <span class="coords coords-corner">22.0°N, 100.8°E</span>
+                        <p class="description">热带雨林，万物葱茏，孔雀舞动生命赞歌。</p>
+                    </div>
+                </div>
+                </a>
+            </div>
+
+            <!-- 秋·西方 - 珠穆朗玛 -->
+            <div class="card" data-index="4" data-season="autumn" data-location="west">
+                <a class="card-link" href="../0web/west_everest.html" title="查看 珠穆朗玛 详情" aria-label="查看 珠穆朗玛 详情">
+                <div class="card-stamp">
+                    <div class="stamp-border"></div>
+                    <div class="stamp-content">
+                        <h2>珠穆朗玛峰</h2>
+                        <div class="stamp-image" style="background-image: url('../src/images/珠穆朗玛峰.png')"></div>
+                        <p class="location">西藏·珠峰</p>
+                        <span class="coords coords-corner">28.0°N, 86.9°E</span>
+                        <p class="description">世界之巅，雪峰耸立，夕阳染红圣洁冰川。</p>
+                    </div>
+                </div>
+                </a>
+            </div>
+
+            <!-- 秋·西方 - 青藏铁路 -->
+            <div class="card" data-index="5" data-season="autumn" data-location="west">
+                <a class="card-link" href="../0web/west_dunhuang.html" title="查看 青藏铁路 详情" aria-label="查看 青藏铁路 详情">
+                <div class="card-stamp">
+                    <div class="stamp-border"></div>
+                    <div class="stamp-content">
+                        <h2>青藏铁路</h2>
+                        <div class="stamp-image" style="background-image: url('../src/images/青藏铁路.png')"></div>
+                        <p class="location">青藏高原</p>
+                        <span class="coords coords-corner">32.0°N, 91.0°E</span>
+                        <p class="description">天路蜿蜒，穿越雪域高原，连接梦想与远方。</p>
+                    </div>
+                </div>
+                </a>
+            </div>
+
+            <!-- 冬·北方 - 北极村 -->
+            <div class="card" data-index="6" data-season="winter" data-location="north">
+                <a class="card-link" href="../0web/north_polar/north_polar.html" title="查看 北极村 详情" aria-label="查看 北极村 详情">
+                <div class="card-stamp">
+                    <div class="stamp-border"></div>
+                    <div class="stamp-content">
+                        <h2>北极村极光</h2>
+                        <div class="stamp-image" style="background-image: url('../src/images/北极村.png')"></div>
+                        <p class="location">黑龙江·漠河</p>
+                        <span class="coords coords-corner">53.5°N, 122.4°E</span>
+                        <p class="description">极夜星空，绿色极光舞动，冰雪世界的奇迹。</p>
+                    </div>
+                </div>
+                </a>
+            </div>
+
+            <!-- 冬·北方 - 故宫 -->
+            <div class="card" data-index="7" data-season="winter" data-location="north">
+                <a class="card-link" href="../0web/north_gugong/north_gugong.html" title="查看 故宫 详情" aria-label="查看 故宫 详情">
+                <div class="card-stamp">
+                    <div class="stamp-border"></div>
+                    <div class="stamp-content">
+                        <h2>故宫雪景</h2>
+                        <div class="stamp-image" style="background-image: url('../src/images/故宫雪景.png')"></div>
+                        <p class="location">北京·故宫</p>
+                        <span class="coords coords-corner">39.9°N, 116.4°E</span>
+                        <p class="description">红墙白雪，琉璃金瓦，六百年皇家气韵。</p>
+                    </div>
+                </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 粒子效果容器 -->
+    <div id="particleContainer"></div>
+
+    <!-- GSAP库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="chinese_landscape_js.js"></script>
+    
+    <!-- Three.js 和 ScrollMagic（autumn.js 依赖） -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.8/ScrollMagic.min.js"></script>
+    <script src="../js/autumn.js"></script>
+
+    <!-- 跟随鼠标的鸟（视觉装饰） -->
+    <!-- 贴近鼠标的枝叶素材（紧跟鼠标，无延迟） -->
+    <div id="branchSprite" aria-hidden="true" style="position:fixed;left:50%;top:50%;width:140px;height:auto;pointer-events:none;z-index:1195;transform:translate(-50%,-50%);transform-origin:50% 50%;">
+        <img id="branchImg" src="branch.png" alt="枝叶" style="width:100%;height:auto;display:block;will-change:transform,opacity;"/>
+    </div>
+
+    <div id="birdSprite" aria-hidden="true" style="position:fixed;left:50%;top:50%;width:140px;height:120px;pointer-events:none;z-index:1200;transform-origin:50% 50%;">
+        <img id="birdImg" src="bird.png" alt="飞翔的燕子" style="width:100%;height:100%;display:block;transform-origin:50% 50%;will-change:transform,opacity;"/>
+    </div>
+
+    <script src="bird_follow.js"></script>
+</body>
+</html>
